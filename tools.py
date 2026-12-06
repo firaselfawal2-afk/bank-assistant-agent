@@ -1,5 +1,7 @@
 from db import run_query
+import requests
 
+POLICY_API_URL = "http://localhost:8000/ask"
 
 def get_balance(customer_name: str) -> list:
     """Get all accounts and balances for a customer."""
@@ -33,7 +35,15 @@ def get_spending_summary(customer_name: str, months: int = 3) -> list:
     )
     return [{"category": r[0], "spent": float(r[1])} for r in rows]
 
+def ask_policy(question: str) -> str:
+    """Answer questions about bank policies, fees and credit card terms using the bank's official documents."""
+    try:
+        response = requests.post(POLICY_API_URL, json={"question": question}, timeout=60)
+        response.raise_for_status()
+        return response.json()["answer"]
+    except requests.RequestException as error:
+        return f"Policy service is unavailable: {error}"
+
 
 if __name__ == "__main__":
-    print(get_balance("lina"))
-    print(get_spending_summary("lina", 3))
+    print(ask_policy("What happens if I pay late?"))
