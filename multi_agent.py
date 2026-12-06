@@ -49,7 +49,7 @@ if __name__ == "__main__":
             break
 
         team = route(question)
-        print(f"   🧭 router -> {team}")
+        print(f"    router -> {team}")
 
         if team in specialists:
             answer = specialists[team].send_message(question).text

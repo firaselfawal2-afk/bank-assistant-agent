@@ -1,9 +1,9 @@
+import os
 import sys
 from db import run_query
 import requests
 
-POLICY_API_URL = "http://localhost:8000/ask"
-
+POLICY_API_URL = os.getenv("POLICY_API_URL", "http://localhost:8000/ask")
 def get_balance(customer_name: str) -> list:
     print(f"    get_balance({customer_name})", file=sys.stderr)
     """Get all accounts and balances for a customer."""
