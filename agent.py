@@ -29,7 +29,7 @@ def show_tools(response):
     for step in response.automatic_function_calling_history or []:
         for part in step.parts:
             if part.function_call:
-                print("   🔧", part.function_call.name, dict(part.function_call.args))
+                print("   ", part.function_call.name, dict(part.function_call.args))
 
 
 if __name__ == "__main__":

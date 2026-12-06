@@ -5,8 +5,9 @@ import requests
 
 POLICY_API_URL = os.getenv("POLICY_API_URL", "http://localhost:8000/ask")
 def get_balance(customer_name: str) -> list:
-    print(f"    get_balance({customer_name})", file=sys.stderr)
     """Get all accounts and balances for a customer."""
+    print(f"    get_balance({customer_name})", file=sys.stderr)
+    
     rows = run_query(
         """
         SELECT a.account_id, a.account_type, a.balance
@@ -20,8 +21,9 @@ def get_balance(customer_name: str) -> list:
 
 
 def get_spending_summary(customer_name: str, months: int = 3) -> list:
-    print(f"    get_spending_summary({customer_name}, {months})", file=sys.stderr)
     """Get a customer's total spending per category over the last N months."""
+    print(f"    get_spending_summary({customer_name}, {months})", file=sys.stderr)
+
     rows = run_query(
         """
         SELECT t.category, -SUM(t.amount) AS spent
@@ -39,8 +41,8 @@ def get_spending_summary(customer_name: str, months: int = 3) -> list:
     return [{"category": r[0], "spent": float(r[1])} for r in rows]
 
 def ask_policy(question: str) -> str:
-    print(f"    ask_policy({question})", file=sys.stderr)
     """Answer questions about bank policies, fees and credit card terms using the bank's official documents."""
+    print(f"    ask_policy({question})", file=sys.stderr)
     try:
         response = requests.post(POLICY_API_URL, json={"question": question}, timeout=60)
         response.raise_for_status()
