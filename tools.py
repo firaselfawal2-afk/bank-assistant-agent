@@ -1,10 +1,11 @@
+import sys
 from db import run_query
 import requests
 
 POLICY_API_URL = "http://localhost:8000/ask"
 
 def get_balance(customer_name: str) -> list:
-    print(f"   🔧 get_balance({customer_name})")
+    print(f"    get_balance({customer_name})", file=sys.stderr)
     """Get all accounts and balances for a customer."""
     rows = run_query(
         """
@@ -19,7 +20,7 @@ def get_balance(customer_name: str) -> list:
 
 
 def get_spending_summary(customer_name: str, months: int = 3) -> list:
-    print(f"   🔧 get_spending_summary({customer_name}, {months})")
+    print(f"    get_spending_summary({customer_name}, {months})", file=sys.stderr)
     """Get a customer's total spending per category over the last N months."""
     rows = run_query(
         """
@@ -38,7 +39,7 @@ def get_spending_summary(customer_name: str, months: int = 3) -> list:
     return [{"category": r[0], "spent": float(r[1])} for r in rows]
 
 def ask_policy(question: str) -> str:
-    print(f"   🔧 ask_policy({question})")
+    print(f"    ask_policy({question})", file=sys.stderr)
     """Answer questions about bank policies, fees and credit card terms using the bank's official documents."""
     try:
         response = requests.post(POLICY_API_URL, json={"question": question}, timeout=60)
